@@ -5,6 +5,7 @@ import { login, register, verifyEmail, forgotPassword, resetPassword } from "@/l
 import { apiClient } from "@/lib/api/client";
 import { applyAuthResponse, clearSession } from "@/lib/auth/session";
 
+
 const authentication = {
     login: ["login"] as const,
     register: ["register"] as const,
@@ -41,7 +42,8 @@ export function useLogout() {
         // Server side: revokes the refresh token and blacklists the access
         // token, then clears the HttpOnly cookies.
         mutationFn: () => apiClient.post("/api/v1/auth/logout"),
-        // Local state is cleared regardless of whether the server call worked.
+        // Local state is cleared regardless of whether the server call succeeded,
+        // so the user is never stuck in a broken auth state.
         onSettled: clearSession,
     });
 }

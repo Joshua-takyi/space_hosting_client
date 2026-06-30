@@ -5,11 +5,17 @@ export type ConfirmVariant = "default" | "destructive";
 
 export interface ConfirmOptions {
     title: string;
-    description?: ReactNode;
+    description?: string;
     confirmLabel?: string;
     cancelLabel?: string;
     variant?: ConfirmVariant;
-    onConfirm: () => void;
+    isLoading?: boolean;
+    loadingMsg?: ReactNode;
+    textarea?: {
+        label?: string;
+        placeholder?: string;
+    };
+    onConfirm: (reason?: string) => void;
 }
 
 interface ConfirmDialogState {

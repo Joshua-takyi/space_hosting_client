@@ -1,3 +1,4 @@
+import { useState } from "react";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -9,18 +10,23 @@ import {
     AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { buttonVariants } from "@/components/ui/button";
-import type { ReactNode } from "react";
+import { Textarea } from "@/components/ui/textarea";
 
 interface ConfirmDialogProps {
     open: boolean;
     onOpenChange: (open: boolean) => void;
     title: string;
-    description?: ReactNode;
+    description?: string;
     confirmLabel?: string;
     cancelLabel?: string;
-    /** Applies destructive styling to the confirm button. */
-    variant?: "default" | "destructive";
-    onConfirm: () => void;
+    isLoading?: boolean;
+    loadingMsg?: React.ReactNode;
+    variant?: "default" | "destructive" | "success";
+    textarea?: {
+        label?: string;
+        placeholder?: string;
+    };
+    onConfirm: (reason?: string) => void;
 }
 
 export function ConfirmDialog({
@@ -28,31 +34,42 @@ export function ConfirmDialog({
     onOpenChange,
     title,
     description,
+    loadingMsg,
     confirmLabel = "Confirm",
     cancelLabel = "Cancel",
     variant = "default",
+    textarea,
     onConfirm,
+    isLoading,
 }: ConfirmDialogProps) {
+    const [reason, setReason] = useState("");
+
     return (
         <AlertDialog open={open} onOpenChange={onOpenChange}>
             <AlertDialogContent>
                 <AlertDialogHeader>
                     <AlertDialogTitle>{title}</AlertDialogTitle>
-                    {description && (
-                        <AlertDialogDescription>{description}</AlertDialogDescription>
-                    )}
+                    {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
                 </AlertDialogHeader>
+                {textarea && (
+                    <div className="px-6 pb-2">
+                        {textarea.label && <label className="text-sm font-medium mb-1.5 block">{textarea.label}</label>}
+                        <Textarea placeholder={textarea.placeholder} value={reason} onChange={(e) => setReason(e.target.value)} />
+                    </div>
+                )}
                 <AlertDialogFooter>
                     <AlertDialogCancel>{cancelLabel}</AlertDialogCancel>
                     <AlertDialogAction
-                        onClick={onConfirm}
+                        onClick={() => onConfirm(reason || undefined)}
                         className={
                             variant === "destructive"
                                 ? buttonVariants({ variant: "destructive" })
-                                : undefined
+                                : variant === "success"
+                                  ? buttonVariants({ variant: "success" })
+                                  : undefined
                         }
                     >
-                        {confirmLabel}
+                        {isLoading ? <div className="items-center gap-2">{loadingMsg}</div> : confirmLabel}
                     </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>

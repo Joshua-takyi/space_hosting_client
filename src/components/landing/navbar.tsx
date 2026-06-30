@@ -13,6 +13,7 @@ import { UserMenu } from "@/components/landing/user-menu";
 import { useAuthStore } from "@/store/auth-store";
 import { useLogout } from "@/hooks/use-auth";
 import { Link } from "react-router-dom";
+import Wrapper from "../wrapper";
 
 const NAV_LINKS = [
     { label: "Venues", href: "/venues" },
@@ -59,13 +60,11 @@ export function Navbar() {
                         : "border-b border-transparent",
                 )}
             >
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <Wrapper className="px-4 ">
                     <div className="flex items-center justify-between h-16">
                         {/* Logo */}
                         <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
-                            <div className="size-9 rounded-2xl bg-primary text-primary-foreground flex items-center justify-center font-bold text-base shadow-sm shadow-primary/30 transition-transform group-hover:rotate-6">
-                                S
-                            </div>
+                            <img src={"/icons/logo.svg"} alt="" />
                             <span className="font-display text-lg font-semibold tracking-tight text-foreground">spacebook</span>
                         </Link>
 
@@ -127,7 +126,7 @@ export function Navbar() {
                             <HugeiconsIcon icon={menuOpen ? Cancel01Icon : Menu01Icon} size={22} />
                         </button>
                     </div>
-                </div>
+                </Wrapper>
 
                 {/* Mobile drawer — slides down */}
                 <div
@@ -174,9 +173,9 @@ export function Navbar() {
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-1">
-                                            <ErrorBoundary fallback={null}>
+                                            {/* <ErrorBoundary fallback={null}>
                                                 <NotificationBell />
-                                            </ErrorBoundary>
+                                            </ErrorBoundary> */}
                                             <Button variant="ghost" size="sm" onClick={handleLogout} className="text-muted-foreground text-sm">
                                                 Log out
                                             </Button>

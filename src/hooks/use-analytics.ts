@@ -18,12 +18,11 @@ import {
 } from "@/lib/services/analytics";
 import { useAuthStore } from "@/store/auth-store";
 
-export function useAdminOverview() {
-    const user = useAuthStore((s) => s.user);
+export function useAdminOverview(options?: { enabled?: boolean }) {
     return useQuery({
         queryKey: ["analytics", "admin", "overview"],
         queryFn: () => getAdminOverview(),
-        enabled: !!user && user.role === "admin",
+        enabled: options?.enabled,
     });
 }
 
@@ -54,12 +53,12 @@ export function useAdminRecentBookings(limit = 8) {
     });
 }
 
-export function useHostOverview() {
+export function useHostOverview(options?: { enabled?: boolean }) {
     const user = useAuthStore((s) => s.user);
     return useQuery({
         queryKey: ["analytics", "host", "overview"],
         queryFn: () => getHostOverview(),
-        enabled: !!user && (user.role === "host" || user.role === "admin"),
+        enabled: options?.enabled ?? (!!user && user.role === "host"),
     });
 }
 
@@ -68,7 +67,7 @@ export function useHostRevenueTrend(days = 7) {
     return useQuery({
         queryKey: ["analytics", "host", "revenue-trend", days],
         queryFn: () => getHostRevenueTrend(days),
-        enabled: !!user && (user.role === "host" || user.role === "admin"),
+        enabled: !!user && user.role === "host",
     });
 }
 
@@ -77,7 +76,7 @@ export function useHostBookingsTrend(days = 7) {
     return useQuery({
         queryKey: ["analytics", "host", "bookings-trend", days],
         queryFn: () => getHostBookingsTrend(days),
-        enabled: !!user && (user.role === "host" || user.role === "admin"),
+        enabled: !!user && user.role === "host",
     });
 }
 
@@ -86,7 +85,7 @@ export function useHostRecentBookings(limit = 8) {
     return useQuery({
         queryKey: ["analytics", "host", "recent-bookings", limit],
         queryFn: () => getHostRecentBookings(limit),
-        enabled: !!user && (user.role === "host" || user.role === "admin"),
+        enabled: !!user && user.role === "host",
     });
 }
 
@@ -104,7 +103,7 @@ export function useHostBookingStatusBreakdown() {
     return useQuery({
         queryKey: ["analytics", "host", "booking-status"],
         queryFn: () => getHostBookingStatusBreakdown(),
-        enabled: !!user && (user.role === "host" || user.role === "admin"),
+        enabled: !!user && user.role === "host",
     });
 }
 
@@ -131,7 +130,7 @@ export function useHostVenueBreakdown() {
     return useQuery({
         queryKey: ["analytics", "host", "venue-breakdown"],
         queryFn: () => getHostVenueBreakdown(),
-        enabled: !!user && (user.role === "host" || user.role === "admin"),
+        enabled: !!user && user.role === "host",
     });
 }
 

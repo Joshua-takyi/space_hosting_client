@@ -1,3 +1,5 @@
+import Wrapper from "../wrapper";
+
 const TESTIMONIALS = [
     {
         name: "Abena Mensah",
@@ -31,7 +33,7 @@ const TESTIMONIALS = [
 export function Testimonials() {
     return (
         <section className="py-16 lg:py-24">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Wrapper className=" px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="text-center max-w-xl mx-auto mb-12">
                     <p className="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3">Trusted by thousands</p>
@@ -52,9 +54,7 @@ export function Testimonials() {
                             </div>
 
                             {/* Quote */}
-                            <blockquote className="font-display text-lg leading-relaxed text-foreground/90 flex-1">
-                                &ldquo;{t.body}&rdquo;
-                            </blockquote>
+                            <blockquote className="font-display text-lg leading-relaxed text-foreground/90 flex-1">&ldquo;{t.body}&rdquo;</blockquote>
 
                             {/* Author */}
                             <figcaption className="flex items-center gap-3">
@@ -69,7 +69,7 @@ export function Testimonials() {
                         </figure>
                     ))}
                 </div>
-            </div>
+            </Wrapper>
         </section>
     );
 }

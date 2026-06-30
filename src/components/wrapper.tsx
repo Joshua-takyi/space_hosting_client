@@ -8,7 +8,7 @@ interface WrapperProps extends ComponentPropsWithRef<"div"> {
 
 export default function Wrapper({ children, fluid, className, ...props }: WrapperProps) {
     return (
-        <div className={cn("mx-auto px-4 max-w-7xl", className, fluid ? "container min-w-full md:px-10 md:py-10" : "")} {...props}>
+        <div className={cn("mx-auto px-4 max-w-[85rem]", className, fluid ? "container min-w-full md:px-10 md:py-10" : "")} {...props}>
             {children}
         </div>
     );

@@ -1,7 +1,19 @@
 "use client";
 
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getVenueBySlug, getVenues, searchVenues, getMyVenues, getMyVenueByID, createVenue, updateVenue, updateVenueMedia, deleteVenue, adminListVenues, adminUpdateVenueStatus } from "@/lib/services/venues";
+import {
+    getVenueBySlug,
+    getVenues,
+    searchVenues,
+    getMyVenues,
+    getMyVenueByID,
+    createVenue,
+    updateVenue,
+    updateVenueMedia,
+    deleteVenue,
+    adminListVenues,
+    adminUpdateVenueStatus,
+} from "@/lib/services/venues";
 import type { UpdateVenueRequest, CreateVenueRequest, VenueFilterQuery, VenueStatus } from "@/types";
 
 export function useVenueBySlug(slug: string) {
@@ -17,6 +29,7 @@ export function useListVenues(params?: VenueFilterQuery) {
         queryKey: ["venues", "list", params],
         queryFn: () => getVenues(params),
         placeholderData: keepPreviousData,
+        staleTime: 1000 * 60 * 5,
     });
 }
 
@@ -96,8 +109,7 @@ export function useAdminVenues(status = "", page = 1, pageSize = 20) {
 export function useAdminUpdateVenueStatus() {
     const queryClient = useQueryClient();
     return useMutation({
-        mutationFn: ({ id, status }: { id: string; status: VenueStatus }) =>
-            adminUpdateVenueStatus(id, status),
+        mutationFn: ({ id, status }: { id: string; status: VenueStatus }) => adminUpdateVenueStatus(id, status),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["admin", "venues"] });
         },

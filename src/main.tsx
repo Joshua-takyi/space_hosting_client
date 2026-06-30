@@ -9,7 +9,7 @@ createRoot(document.getElementById("root")!).render(
     <StrictMode>
         <QueryProvider>
             <App />
-            <Toaster theme="dark" position="bottom-right" />
+            <Toaster theme="dark" position="bottom-right" richColors />
         </QueryProvider>
     </StrictMode>,
 );

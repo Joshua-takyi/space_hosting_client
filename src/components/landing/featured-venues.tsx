@@ -1,9 +1,9 @@
 import { Button } from "@/components/ui/button";
-import { VenueCard } from "./venue-card";
-import type { VenueResponse } from "@/types";
-import Wrapper from "../wrapper";
-import { Link } from "react-router-dom";
 import { useListVenues } from "@/hooks";
+import { Link } from "react-router-dom";
+import Wrapper from "../wrapper";
+import { VenueCard } from "./venue-card";
+import { ErrorBoundary } from "../error-boundary";
 
 export function FeaturedVenuesSkeleton() {
     return (
@@ -30,7 +30,7 @@ export function FeaturedVenuesSkeleton() {
 }
 
 export function FeaturedVenues() {
-    const { data: venues, isLoading, error } = useListVenues({ page_size: 8, page: 1 });
+    const { data: venues, isLoading } = useListVenues({ page_size: 8, page: 1 });
     if (isLoading) {
         return <FeaturedVenuesSkeleton />;
     }
@@ -55,7 +55,7 @@ export function FeaturedVenues() {
 
                 {/* Grid */}
                 <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 lg:gap-7">
-                    {venues && venues.map((venue) => <VenueCard key={venue.id} venue={venue} />)}
+                    {venues && venues.data.map((venue) => <VenueCard key={venue.id} venue={venue} />)}
                 </div>
 
                 {/* Mobile view all */}

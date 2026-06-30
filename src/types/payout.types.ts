@@ -25,6 +25,7 @@ export interface PayoutResponse {
     booking_id: string;
     venue_name: string;
     amount: number;
+    host_name: string;
     commission_amount: number;
     currency: string;
     status: PayoutStatus;

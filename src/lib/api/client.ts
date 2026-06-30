@@ -50,7 +50,7 @@ async function refreshAccessToken(): Promise<string> {
 // Unwrap { data } envelope; on 401, refresh once and replay the request.
 apiClient.interceptors.response.use(
     (response) => {
-        if (response.data && typeof response.data === "object" && "data" in response.data) {
+        if (response.data && typeof response.data === "object" && "data" in response.data && !("total" in response.data)) {
             response.data = response.data.data;
         }
         return response;

@@ -1,5 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import { Link } from "react-router-dom";
+import Wrapper from "../wrapper";
 
 const LINKS = {
     Company: [
@@ -33,7 +34,7 @@ export function Footer() {
         <footer className="bg-ink text-background relative overflow-hidden">
             <div aria-hidden className="absolute -top-40 right-0 size-96 rounded-full bg-primary/10 blur-3xl" />
 
-            <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-8">
+            <Wrapper className="relative  px-4 sm:px-6 lg:px-8 pt-16 pb-8">
                 {/* Big open statement */}
                 {/*         <div className="pb-12">
                     <p className="font-display text-3xl sm:text-5xl font-semibold tracking-tight leading-tight max-w-2xl">
@@ -48,9 +49,7 @@ export function Footer() {
                     {/* Brand */}
                     <div className="col-span-2 sm:col-span-3 lg:col-span-1 flex flex-col gap-4">
                         <div className="flex items-center gap-2.5">
-                            <div className="size-9 rounded-2xl bg-primary flex items-center justify-center">
-                                <span className="text-primary-foreground text-base font-bold">S</span>
-                            </div>
+                            <img src={"/icons/logo.svg"} alt="" />
                             <span className="font-display text-lg font-semibold">spacebook</span>
                         </div>
                         <p className="text-background/60 text-sm leading-relaxed max-w-xs">
@@ -100,7 +99,7 @@ export function Footer() {
                         <span>GHS</span>
                     </div>
                 </div>
-            </div>
+            </Wrapper>
         </footer>
     );
 }

@@ -1,92 +1,101 @@
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import {
     Sidebar,
     SidebarContent,
     SidebarFooter,
     SidebarGroup,
-    SidebarGroupLabel,
     SidebarHeader,
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import { ConfirmDialog } from "@/components/confirm-dialog";
 import { useLogout } from "@/hooks";
-import { useAuthStore } from "@/store";
+import { useAuthStore, useDashboardThemeStore } from "@/store";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useState } from "react";
-import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
+import type { UserRole } from "@/types";
 import {
-    Home01Icon,
-    Tag01Icon,
-    CheckmarkSquare01Icon,
-    Building01Icon,
-    UserGroupIcon,
-    Calendar03Icon,
-    Wallet01Icon,
-    StarIcon,
     Activity01Icon,
     Alert02Icon,
-    Home02Icon,
+    Building01Icon,
+    Calendar03Icon,
+    CatalogueIcon,
+    Home01Icon,
     Logout,
     MegaphoneIcon,
+    StarIcon,
+    Tag01Icon,
+    UserGroupIcon,
+    Wallet01Icon,
 } from "@hugeicons/core-free-icons";
 
 interface DashboardNavItem {
     href: string;
-    // role:string;
+    roles: UserRole[];
     label: string;
     icon: any;
-    exact?: boolean;
 }
 
 const PLATFORM_NAV: DashboardNavItem[] = [
-    { href: "/admin", label: "Overview", icon: Home01Icon, exact: true },
-    { href: "/admin/venues", label: "Venues", icon: Building01Icon },
-    { href: "/admin/users", label: "Users", icon: UserGroupIcon },
-    { href: "/admin/bookings", label: "Bookings", icon: Calendar03Icon },
-    { href: "/admin/payouts", label: "Payouts", icon: Wallet01Icon },
-    { href: "/admin/reviews", label: "Reviews", icon: StarIcon },
-    { href: "/admin/reports", label: "Reports", icon: Alert02Icon },
-    { href: "/admin/logs", label: "Activity logs", icon: Activity01Icon },
-    { href: "/admin/promotions", label: "Promotions", icon: MegaphoneIcon },
-    { href: "/admin/promo-codes", label: "Promo Codes", icon: Tag01Icon },
+    { href: "/dashboard", label: "Overview", icon: Home01Icon, roles: ["admin", "host"] },
+    { href: "/venues", label: "Venues", icon: Building01Icon, roles: ["admin", "host"] },
+    { href: "/bookings", label: "Bookings", icon: Calendar03Icon, roles: ["admin", "host"] },
+    { href: "/payouts", label: "Payouts", icon: Wallet01Icon, roles: ["admin", "host"] },
+    { href: "/reviews", label: "Reviews", icon: StarIcon, roles: ["admin", "host"] },
+    { href: "/reports", label: "Reports", icon: Alert02Icon, roles: ["admin"] },
+    { href: "/promotions", label: "Promotions", icon: MegaphoneIcon, roles: ["admin"] },
+    { href: "/promo-codes", label: "Promo Codes", icon: Tag01Icon, roles: ["admin"] },
 ];
 
-const CATALOG_NAV: DashboardNavItem[] = [
-    { href: "/admin/categories", label: "Categories", icon: Tag01Icon },
-    { href: "/admin/amenities", label: "Amenities", icon: CheckmarkSquare01Icon },
+const FOOTER_NAV: DashboardNavItem[] = [
+    { href: "/users", label: "Users", icon: UserGroupIcon, roles: ["admin"] },
+    { href: "/audit-logs", label: "Activity logs", icon: Activity01Icon, roles: ["admin"] },
+    { href: "/attributes", label: "Attributes", roles: ["admin"], icon: CatalogueIcon },
 ];
 
 export function AppSidebar() {
     const { mutate, isPending } = useLogout();
-    const clearSession = useAuthStore((s) => s.clearAuth);
+    const user = useAuthStore((s) => s.user);
+    const visibleNavItems = PLATFORM_NAV.filter((item) => item.roles.includes(user?.role));
     const [logoutOpen, setLogoutOpen] = useState(false);
-
+    const theme = useDashboardThemeStore((s) => s.theme);
+    const visibleFooterNavs = FOOTER_NAV.filter((item) => item.roles.includes(user?.role));
     const navigate = useNavigate();
     return (
         <>
-            <Sidebar collapsible="icon">
+            <Sidebar collapsible="icon" variant="sidebar">
                 <SidebarHeader />
                 <SidebarContent>
                     <SidebarGroup>
-                        <SidebarGroupLabel>Main Menu</SidebarGroupLabel>
                         <SidebarMenu>
-                            <SidebarMenuItem>
-                                <SidebarMenuButton>
-                                    <HugeiconsIcon icon={Home02Icon} />
-                                    Home
-                                </SidebarMenuButton>
-                            </SidebarMenuItem>
+                            {visibleNavItems.map((item) => (
+                                <SidebarMenuItem key={item.href}>
+                                    <SidebarMenuButton tooltip={item.label} className="flex gap-5 items-center" onClick={() => navigate(item.href)}>
+                                        <HugeiconsIcon icon={item.icon} />
+                                        {item.label}
+                                    </SidebarMenuButton>
+                                </SidebarMenuItem>
+                            ))}
                         </SidebarMenu>
                     </SidebarGroup>
                     <SidebarGroup />
                 </SidebarContent>
                 <SidebarFooter>
                     <SidebarMenu>
+                        {visibleFooterNavs.map((item) => (
+                            <SidebarMenuItem key={item.href}>
+                                <SidebarMenuButton tooltip={item.label} className="flex gap-5 items-center" onClick={() => navigate(item.href)}>
+                                    <HugeiconsIcon icon={item.icon} />
+                                    {item.label}
+                                </SidebarMenuButton>
+                            </SidebarMenuItem>
+                        ))}
                         <SidebarMenuItem>
                             <SidebarMenuButton
+                                tooltip="Logout"
                                 className="bg-destructive hover:bg-destructive/90 flex gap-5 items-center"
                                 onClick={() => setLogoutOpen(true)}
                                 disabled={isPending}
@@ -109,7 +118,6 @@ export function AppSidebar() {
                 onConfirm={() =>
                     mutate(undefined, {
                         onSuccess: () => {
-                            clearSession();
                             navigate("/");
                             toast.success("Logged out successfully");
                         },

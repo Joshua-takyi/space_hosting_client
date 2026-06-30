@@ -1,15 +1,15 @@
 "use client";
 
+import { FavouriteIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Building01Icon, FavouriteIcon, Location01Icon } from "@hugeicons/core-free-icons";
 import { toast } from "sonner";
 
-import { cn } from "@/lib/utils";
 import { AuthDialog } from "@/components/auth/auth-dialog";
+import { useAddFavourite, useIsFavourited, useRemoveFavourite } from "@/hooks/use-favourites";
+import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/store/auth-store";
-import { useIsFavourited, useAddFavourite, useRemoveFavourite } from "@/hooks/use-favourites";
 import type { VenueResponse } from "@/types";
 
 interface VenueCardProps {
@@ -42,7 +42,13 @@ export function VenueCard({ venue }: VenueCardProps) {
             <Link to={`/venues/${venue.slug}`} className="group block">
                 {/* Square image */}
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted">
-                    {venue.thumbnail_url && <img src={venue.thumbnail_url} alt={venue.name} className="h-full w-full object-cover " />}
+                    {venue.thumbnail_url && (
+                        <img
+                            src={venue.thumbnail_url}
+                            alt={venue.name}
+                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                    )}
                     <button type="button" onClick={handleSave} aria-label={isSaved ? "Unsave" : "Save"} className="absolute top-2 right-2">
                         <HugeiconsIcon
                             icon={FavouriteIcon}

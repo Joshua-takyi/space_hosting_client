@@ -1,3 +1,5 @@
+import Wrapper from "../wrapper";
+
 const STEPS = [
     {
         step: "01",
@@ -22,7 +24,7 @@ const STEPS = [
 export function HowItWorks() {
     return (
         <section id="how-it-works" className="py-16 lg:py-24">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Wrapper className=" px-4 sm:px-6 lg:px-8">
                 {/* Header */}
                 <div className="max-w-xl mb-12">
                     <p className="text-xs font-bold text-primary uppercase tracking-[0.2em] mb-3">Simple as 1 · 2 · 3</p>
@@ -81,7 +83,7 @@ export function HowItWorks() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </Wrapper>
         </section>
     );
 }

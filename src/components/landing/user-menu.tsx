@@ -39,7 +39,7 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
                     {user.full_name?.charAt(0).toUpperCase()}
                 </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-64">
+            <DropdownMenuContent className="w-64" align="end">
                 <DropdownMenuLabel className="px-2.5 py-2">
                     <p className="text-sm font-semibold text-foreground truncate">{user.full_name}</p>
                     <p className="text-xs text-muted-foreground truncate mt-0.5">{user.email}</p>
@@ -82,7 +82,7 @@ export function UserMenu({ user, onLogout }: UserMenuProps) {
                     <>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem asChild>
-                            <Link to={user.role === "host" ? "/host" : "/admin"}>
+                            <Link to="/dashboard">
                                 <HugeiconsIcon icon={DashboardSquare01Icon} size={16} strokeWidth={1.75} />
                                 {user.role === "host" ? "Host dashboard" : "Admin dashboard"}
                             </Link>

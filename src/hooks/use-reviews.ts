@@ -1,15 +1,9 @@
 "use client";
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-    listVenueReviews,
-    createReview,
-    getVenueRatingStats,
-    deleteReview,
-    adminListReviews,
-} from "@/lib/services/reviews";
+import { adminListReviews, AdminUpdateReview, createReview, deleteReview, getVenueRatingStats, listVenueReviews } from "@/lib/services/reviews";
 import { useAuthStore } from "@/store/auth-store";
 import type { CreateReviewRequest, PaginationQuery } from "@/types";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useVenueReviews(venueId: string, params?: PaginationQuery) {
     return useQuery({
@@ -47,7 +41,7 @@ export function useDeleteReview(venueId: string) {
     });
 }
 
-export function useAdminReviews(maxRating: number, page = 1, pageSize = 20) {
+export function useAdminReviews(maxRating?: number, page = 1, pageSize = 20) {
     const user = useAuthStore((s) => s.user);
     return useQuery({
         queryKey: ["admin", "reviews", maxRating, page, pageSize],
@@ -62,6 +56,18 @@ export function useAdminDeleteReview() {
         mutationFn: (id: string) => deleteReview(id),
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["admin", "reviews"] });
+        },
+    });
+}
+
+export function useAdminUpdateReview(id: string) {
+    const queryclient = useQueryClient();
+
+    return useMutation({
+        mutationKey: ["admin-update-review"],
+        mutationFn: (isVisible: boolean) => AdminUpdateReview(id, isVisible),
+        onSuccess: () => {
+            queryclient.invalidateQueries({ queryKey: [] });
         },
     });
 }

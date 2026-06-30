@@ -108,14 +108,8 @@ export interface UploadSlot {
  *   const { slots, upload } = useDirectUpload(files, "venues/gallery", "image")
  *   await upload()   // uploads all, populates slots[i].result
  */
-export function useDirectUpload(
-    files: File[],
-    folder: string,
-    resourceType: UploadResourceType,
-) {
-    const [slots, setSlots] = useState<UploadSlot[]>(() =>
-        files.map(() => ({ progress: { percent: 0, done: false, error: null }, result: null })),
-    );
+export function useDirectUpload(files: File[], folder: string, resourceType: UploadResourceType) {
+    const [slots, setSlots] = useState<UploadSlot[]>(() => files.map(() => ({ progress: { percent: 0, done: false, error: null }, result: null })));
 
     // Keep a ref so upload() always sees the latest files list without
     // needing to be re-created when files change.
@@ -138,12 +132,7 @@ export function useDirectUpload(
 
         const results = await Promise.all(
             currentFiles.map((file, idx) =>
-                uploadDirect(
-                    file,
-                    folder,
-                    resourceType,
-                    (pct) => setSlot(idx, { progress: { percent: pct, done: pct === 100, error: null } }),
-                ).then(
+                uploadDirect(file, folder, resourceType, (pct) => setSlot(idx, { progress: { percent: pct, done: pct === 100, error: null } })).then(
                     (res) => {
                         setSlot(idx, { result: res, progress: { percent: 100, done: true, error: null } });
                         return res;
