@@ -1,8 +1,19 @@
+import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
+import AboutHost from "@/components/venue/about-host";
+import BookingLogistics from "@/components/venue/booking-logistics";
+import CancellationPolicy from "@/components/venue/cancellation-policy";
+import VenueLocation from "@/components/venue/location-picker";
+import VenuePills from "@/components/venue/pills";
+import PropertyRules from "@/components/venue/property-rules";
+import SpaceOverview from "@/components/venue/space-overview";
+import SupportedEvents from "@/components/venue/supported-event";
+import Description from "@/components/venue/venue-description";
+import VenueFeatures from "@/components/venue/venue-features";
 import { VenueGallery } from "@/components/venue/venue-gallery";
+import VenueHeader from "@/components/venue/venue-header";
 import Wrapper from "@/components/wrapper";
 import { useVenueBySlug } from "@/hooks/use-venues";
-import { formatPrice } from "@/lib/utils";
 import { Suspense } from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -12,15 +23,14 @@ export default function VenuePage() {
 
     return (
         <main>
-            <Wrapper>
+            <Wrapper mid>
                 {isLoading ? (
                     <VenueDetailLoading />
                 ) : venue ? (
-                    <>
-                        {/* <VenueViewTracker venueId={venue.id} venueName={venue.name} city={venue.city} /> */}
-                        {/* ── Breadcrumbs ───────────────────────────────────── */}
+                    <div className="space-y-6">
+                        {/* Breadcrumb */}
                         <Suspense fallback={null}>
-                            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted-foreground mb-5 overflow-hidden">
+                            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-muted-foreground overflow-hidden">
                                 <Link to="/" className="hover:text-foreground transition-colors shrink-0">
                                     Home
                                 </Link>
@@ -32,48 +42,61 @@ export default function VenuePage() {
                                 <span className="text-foreground font-medium truncate">{venue.name}</span>
                             </nav>
                         </Suspense>
+
+                        {/* Gallery — full width */}
                         <VenueGallery thumbnail_url={venue.thumbnail_url} image_urls={venue.image_urls} name={venue.name} />
 
-                        <div className="mt-5 flex flex-wrap gap-2.5">
-                            {venue.capacity ? (
-                                <span className="inline-flex items-center gap-1.5 text-sm bg-secondary text-secondary-foreground px-4 py-2 rounded-full">
-                                    Up to <strong className="font-semibold">{venue.capacity.toLocaleString()}</strong> guests
-                                </span>
-                            ) : null}
-                            {venue.seated_capacity ? (
-                                <span className="inline-flex items-center gap-1.5 text-sm bg-secondary text-secondary-foreground px-4 py-2 rounded-full">
-                                    <strong className="font-semibold">{venue.seated_capacity.toLocaleString()}</strong> seated
-                                </span>
-                            ) : null}
-                            {venue.standing_capacity ? (
-                                <span className="inline-flex items-center gap-1.5 text-sm bg-secondary text-secondary-foreground px-4 py-2 rounded-full">
-                                    <strong className="font-semibold">{venue.standing_capacity.toLocaleString()}</strong> standing
-                                </span>
-                            ) : null}
-                            {venue.booking_count > 0 && (
-                                <span className="inline-flex items-center gap-1.5 text-sm bg-secondary text-secondary-foreground px-4 py-2 rounded-full">
-                                    <strong className="font-semibold">{venue.booking_count}</strong> bookings hosted
-                                </span>
-                            )}
-                            {venue.price_per_hour ? (
-                                <span className="inline-flex items-center gap-1.5 text-sm bg-accent text-accent-foreground px-4 py-2 rounded-full">
-                                    From <strong className="font-semibold">{formatPrice(venue.price_per_hour)}</strong>/ hr
-                                </span>
-                            ) : null}
-                            {venue.price_per_day ? (
-                                <span className="inline-flex items-center gap-1.5 text-sm bg-accent text-accent-foreground px-4 py-2 rounded-full">
-                                    <strong className="font-semibold">{formatPrice(venue.price_per_day || 0)}</strong>/ day
-                                </span>
-                            ) : null}
-                            {venue.view_count > 0 && (
-                                <span className="inline-flex items-center gap-1.5 text-sm bg-secondary text-secondary-foreground px-4 py-2 rounded-full">
-                                    <strong className="font-semibold">{venue.view_count.toLocaleString()}</strong> views
-                                </span>
-                            )}
+                        {/* Header + pills — full width, above the split */}
+                        <VenueHeader venue={venue} />
+                        <VenuePills venue={venue} />
+
+                        {/* Two-column body */}
+                        <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-x-12 gap-y-10 items-start">
+                            {/* ── LEFT COLUMN ─────────────────────────────── */}
+                            <div className="space-y-8 min-w-0">
+                                <SupportedEvents venue={venue} />
+
+                                <Separator />
+
+                                {/* <VenueAmenities amenities={venue.amenities} /> */}
+                                <VenueFeatures venue={venue} />
+
+                                <Separator />
+
+                                <SpaceOverview venue={venue} />
+
+                                <Separator />
+
+                                <Description venue={venue} />
+
+                                <Separator />
+
+                                <BookingLogistics venue={venue} />
+                                <CancellationPolicy venue={venue} />
+
+                                <Separator />
+
+                                <PropertyRules venue={venue} />
+
+                                <Separator />
+
+                                <AboutHost host={venue} />
+
+                                <Separator />
+                            </div>
+
+                            {/* ── RIGHT COLUMN — sticky booking widget ─────── */}
+                            <div className="hidden lg:block">
+                                <div className="sticky top-24 rounded-2xl border bg-card p-6 shadow-sm space-y-4">
+                                    {/* Booking widget goes here */}
+                                    <p className="text-sm text-muted-foreground">Booking widget coming soon.</p>
+                                </div>
+                            </div>
                         </div>
-                    </>
+                        <VenueLocation venue={venue} />
+                    </div>
                 ) : (
-                    <div className="text-center">Venue not found</div>
+                    <div className="py-20 text-center text-muted-foreground">Venue not found</div>
                 )}
             </Wrapper>
         </main>
@@ -82,48 +105,70 @@ export default function VenuePage() {
 
 function VenueDetailLoading() {
     return (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-15">
+        <div className="space-y-6">
             {/* Breadcrumb */}
-            <Skeleton className="h-4 w-48 mb-5" />
+            <Skeleton className="h-4 w-48" />
 
             {/* Gallery */}
             <Skeleton className="w-full h-[420px] rounded-3xl" />
 
-            {/* Title & meta */}
-            <div className="mt-8 pb-8 border-b border-border space-y-4">
-                <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-2 flex-1">
-                        <Skeleton className="h-9 w-2/3" />
-                        <Skeleton className="h-4 w-40" />
-                    </div>
-                    <Skeleton className="h-8 w-24 rounded-full" />
-                </div>
-                <div className="flex flex-wrap gap-2.5">
-                    {[1, 2, 3].map((i) => (
-                        <Skeleton key={i} className="h-9 w-32 rounded-full" />
-                    ))}
-                </div>
-                <div className="grid sm:grid-cols-3 gap-3">
-                    {[1, 2, 3].map((i) => (
-                        <Skeleton key={i} className="h-16 rounded-2xl" />
-                    ))}
-                </div>
+            {/* Header */}
+            <div className="space-y-2">
+                <Skeleton className="h-9 w-2/3" />
+                <Skeleton className="h-4 w-40" />
+            </div>
+
+            {/* Pills */}
+            <div className="flex flex-wrap gap-2">
+                {[1, 2, 3].map((i) => (
+                    <Skeleton key={i} className="h-9 w-32 rounded-full" />
+                ))}
             </div>
 
             {/* Two-column body */}
-            <div className="mt-10 grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-x-12 items-start">
                 <div className="space-y-8">
+                    {/* Supported events */}
                     <div className="space-y-3">
-                        <Skeleton className="h-7 w-48" />
+                        <Skeleton className="h-6 w-40" />
+                        <div className="flex flex-wrap gap-2">
+                            {[1, 2, 3, 4].map((i) => (
+                                <Skeleton key={i} className="h-8 w-24 rounded-full" />
+                            ))}
+                        </div>
+                    </div>
+                    <Skeleton className="h-px w-full" />
+
+                    {/* Amenities + features */}
+                    <div className="space-y-3">
+                        <Skeleton className="h-6 w-32" />
+                        <div className="grid grid-cols-3 gap-3">
+                            {[1, 2, 3].map((i) => (
+                                <Skeleton key={i} className="h-10 rounded-xl" />
+                            ))}
+                        </div>
+                    </div>
+                    <Skeleton className="h-px w-full" />
+
+                    {/* Description */}
+                    <div className="space-y-2">
+                        <Skeleton className="h-6 w-48" />
                         <Skeleton className="h-4 w-full" />
                         <Skeleton className="h-4 w-full" />
                         <Skeleton className="h-4 w-3/4" />
                     </div>
-                    <Skeleton className="h-[340px] rounded-3xl" />
-                    <Skeleton className="h-[280px] rounded-3xl" />
+                    <Skeleton className="h-px w-full" />
+
+                    {/* Map */}
+                    <div className="space-y-3">
+                        <Skeleton className="h-6 w-28" />
+                        <Skeleton className="w-full h-52 rounded-2xl" />
+                    </div>
                 </div>
-                <div className="lg:sticky lg:top-24">
-                    <Skeleton className="h-[420px] rounded-3xl" />
+
+                {/* Booking widget skeleton */}
+                <div className="hidden lg:block sticky top-24">
+                    <Skeleton className="h-[380px] rounded-2xl" />
                 </div>
             </div>
         </div>

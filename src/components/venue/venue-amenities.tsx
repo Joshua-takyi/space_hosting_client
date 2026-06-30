@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { CheckmarkCircle01Icon } from "@hugeicons/core-free-icons";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -17,9 +16,7 @@ function AmenityItem({ amenity }: { amenity: AmenityResponse }) {
     return (
         <div className="flex items-center gap-2.5 text-sm">
             {amenity.image_url ? (
-                <div className="relative size-5 shrink-0">
-                    <Image src={amenity.image_url} alt={amenity.label} fill className="object-contain" sizes="20px" />
-                </div>
+                <img src={amenity.image_url} alt={amenity.label} className="object-contain w-5 h-5 shrink-0" />
             ) : (
                 <HugeiconsIcon icon={CheckmarkCircle01Icon} size={17} className="text-primary shrink-0" />
             )}
@@ -39,7 +36,7 @@ export function VenueAmenities({ amenities }: VenueAmenitiesProps) {
     return (
         <>
             <section className="max-w-sm">
-                <h2 className="text-xl font-semibold mb-4">Amenities</h2>
+                <h2 className="text-xl font-medium mb-4">Amenities</h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4">
                     {visible.map((a) => (
                         <AmenityItem key={a.id} amenity={a} />
@@ -58,7 +55,7 @@ export function VenueAmenities({ amenities }: VenueAmenitiesProps) {
 
             <Dialog open={showAll} onOpenChange={setShowAll}>
                 <DialogContent className="max-w-lg">
-                    <DialogTitle className="text-lg font-semibold">All amenities ({amenities.length})</DialogTitle>
+                    <DialogTitle className="text-lg font-medium">See all property amenities ({amenities.length})</DialogTitle>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1">
                         {amenities.map((a) => (
                             <AmenityItem key={a.id} amenity={a} />

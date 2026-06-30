@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -69,7 +67,7 @@ const SHARE_CHANNELS: ShareChannel[] = [
         icon: InstagramIcon,
         bg: "bg-[#E1306C]/10",
         color: "text-[#E1306C]",
-        href: () => null, // copy-to-clipboard only
+        href: () => null,
     },
     {
         label: "Messages",
@@ -115,7 +113,7 @@ export function VenueActions({ venueId, venueName }: VenueActionsProps) {
         try {
             await navigator.clipboard.writeText(url);
             setCopied(true);
-            toast.success("Link copied to clipboard");
+            toast.success("Link copied");
             setTimeout(() => setCopied(false), 2000);
         } catch {
             toast.error("Could not copy link");
@@ -126,60 +124,57 @@ export function VenueActions({ venueId, venueName }: VenueActionsProps) {
         const url = window.location.href;
         const text = `Check out ${venueName} on SpaceBook`;
         const href = channel.href(url, text);
-
         if (href === null) {
-            // Instagram — no web share URL, copy link instead
             copyLink();
             toast.info("Link copied — paste it in your Instagram story or bio");
             setOpen(false);
             return;
         }
-
         window.open(href, "_blank", "noopener,noreferrer");
         setOpen(false);
     }
 
     return (
         <div className="flex items-center gap-1 shrink-0">
-            {/* ── Share dialog ───────────────────────────────── */}
+            {/* ── Share ── */}
             <Dialog open={open} onOpenChange={setOpen}>
-                <DialogTrigger asChild>
-                    <Button variant="ghost" className="gap-1.5 text-sm font-medium">
-                        <HugeiconsIcon icon={Share01Icon} size={16} className="shrink-0" />
-                        Share
+                <DialogTrigger>
+                    <Button variant="ghost" size="sm" className="gap-1.5 text-sm font-medium">
+                        <HugeiconsIcon icon={Share01Icon} size={15} className="shrink-0" />
+                        <span className="hidden sm:inline">Share</span>
                     </Button>
                 </DialogTrigger>
 
-                <DialogContent className="w-fit">
+                <DialogContent className="w-full sm:max-w-sm">
                     <DialogHeader>
                         <DialogTitle>Share this venue</DialogTitle>
                     </DialogHeader>
 
                     {/* Platform grid */}
-                    <div className="grid grid-cols-3 gap-3">
+                    <div className="grid grid-cols-3 gap-1">
                         {SHARE_CHANNELS.map((ch) => (
                             <button
                                 key={ch.label}
                                 onClick={() => handleChannel(ch)}
                                 className="flex flex-col items-center gap-2 rounded-2xl p-3 hover:bg-muted transition-colors"
                             >
-                                <div className={cn("size-12 rounded-full flex items-center justify-center", ch.bg)}>
-                                    <HugeiconsIcon icon={ch.icon as Parameters<typeof HugeiconsIcon>[0]["icon"]} size={22} className={ch.color} />
+                                <div className={cn("size-11 rounded-full flex items-center justify-center", ch.bg)}>
+                                    <HugeiconsIcon icon={ch.icon as Parameters<typeof HugeiconsIcon>[0]["icon"]} size={20} className={ch.color} />
                                 </div>
-                                <span className="text-xs text-muted-foreground leading-tight text-center">{ch.label}</span>
+                                <span className="text-xs text-muted-foreground">{ch.label}</span>
                             </button>
                         ))}
                     </div>
 
-                    {/* Copy link row */}
-                    <div className="flex items-center gap-2 rounded-xl border bg-muted/50 px-3 py-2">
+                    {/* Copy link */}
+                    <div className="flex items-center gap-2 rounded-xl border bg-muted/40 px-3 py-2">
                         <span className="flex-1 text-xs text-muted-foreground truncate select-all">
                             {typeof window !== "undefined" ? window.location.href : ""}
                         </span>
                         <Button variant="ghost" size="sm" className="shrink-0 h-7 gap-1.5 text-xs" onClick={copyLink}>
                             <HugeiconsIcon
                                 icon={copied ? CheckmarkCircle01Icon : CopyLinkIcon}
-                                size={14}
+                                size={13}
                                 className={copied ? "text-green-500" : undefined}
                             />
                             {copied ? "Copied" : "Copy"}
@@ -188,16 +183,19 @@ export function VenueActions({ venueId, venueName }: VenueActionsProps) {
                 </DialogContent>
             </Dialog>
 
-            {/* ── Save / favourite ───────────────────────────── */}
+            {/* ── Save ── */}
             <Button
                 variant="ghost"
                 size="sm"
-                className={cn("gap-1.5 text-sm font-medium", isSaved && "text-rose-500 hover:text-rose-600")}
+                className={cn(
+                    "gap-1.5 text-sm font-medium transition-colors",
+                    isSaved ? "text-rose-500 hover:text-rose-600" : "hover:text-foreground",
+                )}
                 onClick={handleToggleSave}
                 disabled={isPending}
             >
-                <HugeiconsIcon icon={isSaved ? HeartCheckIcon : HeartAddIcon} size={16} className="shrink-0" />
-                {isSaved ? "Saved" : "Save"}
+                <HugeiconsIcon icon={isSaved ? HeartCheckIcon : HeartAddIcon} size={15} className="shrink-0" />
+                <span className="hidden sm:inline">{isSaved ? "Saved" : "Save"}</span>
             </Button>
         </div>
     );

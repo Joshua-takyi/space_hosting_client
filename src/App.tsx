@@ -31,7 +31,7 @@ export default function App() {
                 <Route element={<ScrollToTop />}>
                     <Route element={<MainLayout />}>
                         <Route path="/" element={<HomePage />} />
-                        <Route path="/venues/:slug" element={<VenuePage />} />
+                        <Route path="/venue/:slug" element={<VenuePage />} />
                         <Route path="/unauthorized" element={<UnauthorizedPage />} />
                         <Route path="/cookies" element={<CookiePolicy />} />
                         <Route path="/terms" element={<TermsPage />} />

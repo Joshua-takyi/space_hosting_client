@@ -3,7 +3,6 @@ import { useListVenues } from "@/hooks";
 import { Link } from "react-router-dom";
 import Wrapper from "../wrapper";
 import { VenueCard } from "./venue-card";
-import { ErrorBoundary } from "../error-boundary";
 
 export function FeaturedVenuesSkeleton() {
     return (

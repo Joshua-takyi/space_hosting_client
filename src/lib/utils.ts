@@ -1,6 +1,5 @@
 import type { UserRole } from "@/types";
 import { clsx, type ClassValue } from "clsx";
-import { useNavigate } from "react-router-dom";
 import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
@@ -38,8 +37,11 @@ export function formatPrice(amount: number, props: Props = {}) {
     // const locale = navigator.language;
     // const currency = navigator.language;
     // console.log(locale, currency);
+    const converted = amount / 100;
     return new Intl.NumberFormat(props.locale || "en-GH", {
         currency: props.currency || "GHS",
         style: "currency",
-    }).format(amount);
+        minimumFractionDigits: converted % 1 === 0 ? 0 : 2,
+        maximumFractionDigits: 2,
+    }).format(converted);
 }

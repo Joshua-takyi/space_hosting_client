@@ -39,7 +39,7 @@ export function VenueCard({ venue }: VenueCardProps) {
 
     return (
         <>
-            <Link to={`/venues/${venue.slug}`} className="group block">
+            <Link to={`/venue/${venue.slug}`} className="group block">
                 {/* Square image */}
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted">
                     {venue.thumbnail_url && (
