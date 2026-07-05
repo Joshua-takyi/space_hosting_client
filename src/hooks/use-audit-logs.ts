@@ -11,6 +11,6 @@ export function useAdminAuditLogs(filters?: AuditLogFilterQuery, page = 1, pageS
         queryKey: ["admin", "logs", filters, page, pageSize],
         queryFn: () => adminListAuditLogs(filters, page, pageSize),
         enabled: !!user && user.role === "admin",
-        staleTime: 1000 * 60 * 5, // 10 minutes
+        staleTime: 1000 * 60 * 5, // 5 minutes
     });
 }

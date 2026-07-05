@@ -24,6 +24,8 @@ import UnauthorizedPage from "./pages/unauthorized";
 import UsersPage from "./pages/users";
 import VenuePage from "./pages/venue";
 import PrivateVenues from "./pages/venues";
+import HostVenuesPage from "./pages/my-venues";
+import NewVenuePage from "./pages/my-venue-new";
 export default function App() {
     return (
         <BrowserRouter>
@@ -43,6 +45,8 @@ export default function App() {
                     <Route element={<DashboardLayout />}>
                         <Route path="/dashboard" element={<Dashboard />} />
                         <Route path="/venues" element={<PrivateVenues />} />
+                        <Route path="/my-venues" element={<HostVenuesPage />} />
+                        <Route path="/venue/new" element={<NewVenuePage />} />
                         <Route path="/bookings/:id/view" element={<AdminBookingsView />} />
                         <Route path="/bookings" element={<Bookings />} />
                         <Route path="/users" element={<UsersPage />} />

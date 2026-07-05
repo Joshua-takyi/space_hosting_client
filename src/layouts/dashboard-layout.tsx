@@ -6,7 +6,7 @@ import { Outlet } from "react-router-dom";
 export default function DashboardLayout() {
     return (
         <SidebarProvider>
-            <div className="flex h-screen w-full">
+            <div className="flex  w-full">
                 <AppSidebar />
                 <main className="flex flex-col flex-1 overflow-auto">
                     <DashboardNav />

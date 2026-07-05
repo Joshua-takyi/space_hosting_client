@@ -42,13 +42,7 @@ export function VenueCard({ venue }: VenueCardProps) {
             <Link to={`/venue/${venue.slug}`} className="group block">
                 {/* Square image */}
                 <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted">
-                    {venue.thumbnail_url && (
-                        <img
-                            src={venue.thumbnail_url}
-                            alt={venue.name}
-                            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                    )}
+                    {venue.thumbnail_url && <img src={venue.thumbnail_url} alt={venue.name} className="h-full w-full object-cover " />}
                     <button type="button" onClick={handleSave} aria-label={isSaved ? "Unsave" : "Save"} className="absolute top-2 right-2">
                         <HugeiconsIcon
                             icon={FavouriteIcon}

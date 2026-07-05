@@ -1,9 +1,9 @@
 import { useDashboardThemeStore } from "@/store";
+import { Moon02Icon, Sun } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Link } from "react-router-dom";
 import { SidebarTrigger } from "../ui/sidebar";
 import { Switch } from "../ui/switch";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Moon, Moon02Icon, Sun } from "@hugeicons/core-free-icons";
-import { Link } from "react-router-dom";
 
 export default function DashboardNav() {
     const toggle = useDashboardThemeStore();

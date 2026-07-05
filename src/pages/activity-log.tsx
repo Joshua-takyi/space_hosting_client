@@ -8,7 +8,7 @@ export default function ActivityLog() {
     const { data: logs, isLoading } = useAdminAuditLogs();
     const [page, setPage] = useState(1);
     return (
-        <main className="p-4">
+        <main>
             <Suspense fallback={<div className="flex-1 flex items-center justify-center" />}>
                 <DataTableImport
                     columns={AuditLogsColumns}

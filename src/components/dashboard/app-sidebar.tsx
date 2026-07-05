@@ -41,10 +41,13 @@ interface DashboardNavItem {
 
 const PLATFORM_NAV: DashboardNavItem[] = [
     { href: "/dashboard", label: "Overview", icon: Home01Icon, roles: ["admin", "host"] },
-    { href: "/venues", label: "Venues", icon: Building01Icon, roles: ["admin", "host"] },
-    { href: "/bookings", label: "Bookings", icon: Calendar03Icon, roles: ["admin", "host"] },
+    { href: "/my-venues", label: "My Venues", icon: Building01Icon, roles: ["host"] },
+    { href: "/venues", label: "Venues", icon: Building01Icon, roles: ["admin"] },
+    { href: "/my-bookings", label: "My Bookings", icon: Calendar03Icon, roles: ["host"] },
+    { href: "/bookings", label: "Bookings", icon: Calendar03Icon, roles: ["admin"] },
     { href: "/payouts", label: "Payouts", icon: Wallet01Icon, roles: ["admin", "host"] },
-    { href: "/reviews", label: "Reviews", icon: StarIcon, roles: ["admin", "host"] },
+    { href: "/my-reviews", label: "My Reviews", icon: StarIcon, roles: ["host"] },
+    { href: "/reviews", label: "Reviews", icon: StarIcon, roles: ["admin"] },
     { href: "/reports", label: "Reports", icon: Alert02Icon, roles: ["admin"] },
     { href: "/promotions", label: "Promotions", icon: MegaphoneIcon, roles: ["admin"] },
     { href: "/promo-codes", label: "Promo Codes", icon: Tag01Icon, roles: ["admin"] },
@@ -61,7 +64,6 @@ export function AppSidebar() {
     const user = useAuthStore((s) => s.user);
     const visibleNavItems = PLATFORM_NAV.filter((item) => item.roles.includes(user?.role));
     const [logoutOpen, setLogoutOpen] = useState(false);
-    const theme = useDashboardThemeStore((s) => s.theme);
     const visibleFooterNavs = FOOTER_NAV.filter((item) => item.roles.includes(user?.role));
     const navigate = useNavigate();
     return (

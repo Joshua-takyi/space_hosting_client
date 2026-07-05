@@ -1,6 +1,6 @@
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Location01Icon, MapsCircle01Icon } from "@hugeicons/core-free-icons";
 import type { VenueResponse } from "@/types";
+import { Location01Icon, MapsCircle01Icon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 export default function VenueLocation({ venue }: { venue: VenueResponse }) {
     const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${venue.latitude},${venue.longitude}`;
